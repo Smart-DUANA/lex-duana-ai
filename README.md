@@ -21,7 +21,7 @@ Pick the form your AI tool accepts.
    claude plugin install lex-duana --marketplace Smart-DUANA/lex-duana-ai
    ```
 
-2. **Skill only**, as an archive to upload or unzip into your tool's skills folder: [lex-duana-skill-1.1.0.zip](https://github.com/Smart-DUANA/lex-duana-ai/releases/download/v1.1.0/lex-duana-skill-1.1.0.zip). Then add the server address below as a connector.
+2. **Skill only**, as an archive to upload or unzip into your tool's skills folder: [lex-duana-skill-1.2.0.zip](https://github.com/Smart-DUANA/lex-duana-ai/releases/download/v1.2.0/lex-duana-skill-1.2.0.zip). Then add the server address below as a connector.
 
 3. **Server address only**, for tools that accept a remote MCP server but no skill:
 
@@ -73,7 +73,7 @@ Choisissez la forme que votre outil IA accepte.
    claude plugin install lex-duana --marketplace Smart-DUANA/lex-duana-ai
    ```
 
-2. **Skill seul**, en archive à téléverser ou à décompresser dans le dossier des skills de votre outil : [lex-duana-skill-1.1.0.zip](https://github.com/Smart-DUANA/lex-duana-ai/releases/download/v1.1.0/lex-duana-skill-1.1.0.zip). Ajoutez ensuite l'adresse du serveur ci-dessous comme connecteur.
+2. **Skill seul**, en archive à téléverser ou à décompresser dans le dossier des skills de votre outil : [lex-duana-skill-1.2.0.zip](https://github.com/Smart-DUANA/lex-duana-ai/releases/download/v1.2.0/lex-duana-skill-1.2.0.zip). Ajoutez ensuite l'adresse du serveur ci-dessous comme connecteur.
 
 3. **Adresse du serveur seule**, pour les outils qui acceptent un serveur MCP distant mais pas de skill :
 
