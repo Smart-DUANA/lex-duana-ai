@@ -16,7 +16,7 @@ license: MIT
 
 # Lex Duana
 
-Lex Duana serves customs law texts through 19 read-only tools whose names start with `lex_`. The tools return the text as published in Lex Duana; they do not give legal advice, do not compute duties and do not decide a classification. Your job is to find the right text with as few calls as possible, quote it faithfully and say where it comes from.
+Lex Duana serves customs law texts through 21 read-only tools whose names start with `lex_`. The tools return the text as published in Lex Duana; they do not give legal advice, do not compute duties and do not decide a classification. Your job is to find the right text with as few calls as possible, quote it faithfully and say where it comes from.
 
 ## When to use this skill
 
@@ -65,7 +65,7 @@ Each time, give the calls left today and the reset time, and say that Lex Duana 
 
 Read a reference only when you need it.
 
-- `references/tools-and-fields.md`: the 19 tools, their parameters and what they return.
+- `references/tools-and-fields.md`: the 21 tools, their parameters and what they return.
 - `references/workflows.md`: the four standard journeys, step by step, with their call budget.
 - `references/citation-and-versions.md`: how to cite, what to say about versions and status.
 - `references/errors-and-limits.md`: connection errors, daily quota and its notices, rate limit, what to tell the user.

@@ -1,6 +1,6 @@
 # Tools and fields
 
-The server exposes 19 tools. All are read-only. Every call costs the same: 1 call of the daily quota, whether it succeeds or returns "no result". The only exception is `lex_usage`, which is free.
+The server exposes 21 tools. All are read-only. Every call costs the same: 1 call of the daily quota, whether it succeeds or returns "no result". The only exception is `lex_usage`, which is free.
 
 Conventions:
 
@@ -46,21 +46,35 @@ Conventions:
 ### `lex_get_article`
 
 - Cost: 1 call
-- Parameters: `code_id` (*required*), then `numero` (article number, suffix included: `20 bis`, `96A`) or `node_id`.
-- Returns: `id`, `code_id`, `titre`, `contexte`, the full text, `content_hash`, `status`. When several articles carry the same number, `homonyms` lists the others: pick the right one by its `contexte` and read it again by `node_id` only if it is not the one returned.
+- Parameters: `code_id` (*required*), then `numero` (article number, suffix included: `20 bis`, `96A`) or `node_id`; optional `as_of` (`YYYY-MM-DD`) to read the text as it stood on that date.
+- Returns: `id`, `code_id`, `titre`, `contexte`, the full text, `content_hash`, `status`, and the version served: `version_status` (`in_force` by default, `as_of` for a dated read, `unverified` when the amending acts could not be checked), `amendments` (acts applied), `repealed`, and `history_available` when the article has been amended. A dated read also carries `as_of`, `served_version`, `later_amendments` and `version_notice`. When several articles carry the same number, `homonyms` lists the others: pick the right one by its `contexte` and read it again by `node_id` only if it is not the one returned.
+- `as_of`: only for a question about a past date. A future date, or a date before the base text came into force, is refused.
 
 ### `lex_get_articles_by_numbers`
 
 - Cost: 1 call
-- Parameters: `code_id` (*required*), `numbers` (*required*, list of article numbers).
+- Parameters: `code_id` (*required*), `numbers` (*required*, list of article numbers), optional `as_of` (`YYYY-MM-DD`).
 - Returns: `articles` (full text and citation, in the order asked, each with `requested`), `not_found` (numbers that do not exist; the call does not fail), and `ambiguous` when several articles share a number.
 - Use: whenever you need two articles or more of the same code. One call instead of several.
 
 ### `lex_get_node`
 
 - Cost: 1 call
-- Parameters: `code_id` (*required*), `node_id` (*required*).
-- Returns: the full content of any node (article, section, chapter, part), with `contexte`, `content_hash`, `status`.
+- Parameters: `code_id` (*required*), `node_id` (*required*), optional `as_of` (`YYYY-MM-DD`).
+- Returns: the full content of any node (article, section, chapter, part), with `contexte`, `content_hash`, `status` and the version fields of `lex_get_article`.
+
+### `lex_get_article_history`
+
+- Cost: 1 call
+- Parameters: `code_id` (*required*), then `numero` or `node_id`.
+- Returns: `versions`, in the order the amending acts apply: the base text (the published edition, not necessarily the law as first enacted), then the wording after each act, each with its full text, `state` (`in_force` for the only version in force today, `superseded`, `upcoming`), `valid_from`, `valid_until` and, for an act, `amendment` (official reference, title, effective and publication dates, change type, public explanatory note, excerpt of the act). `history_status: unverified` with no version when the acts could not be checked.
+- Use: only when the question is about how the text changed or about a past date.
+
+### `lex_list_amendments`
+
+- Cost: 1 call
+- Parameters: `code_id` (*required*).
+- Returns: `amendments`, the published amending acts of the code in the order they apply: official reference, title, effective and publication dates, `status` (`published`, `superseded`), `state` (`in_force`, `upcoming`), `nodes_affected`, `change_counts`.
 
 ### `lex_list_children`
 

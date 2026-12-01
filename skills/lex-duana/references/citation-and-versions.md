@@ -28,8 +28,10 @@ Keep `content_hash` out of the prose unless the user asks for a verifiable refer
 
 ## Versions
 
-- The text you read is the version held by Lex Duana, identified by the catalog fields above. It may have been amended since. Never write "the law in force" without the version; write "as published in the 2018 code".
-- If the user asks about a date before or after the version you read, say that you can only answer for the version available.
+- By default, the article tools return the text **in force today**: the published code with its published amending acts applied (`version_status: in_force`, acts listed in `amendments`). Name the version you cite: "article 120 of the Customs Code of Togo (2018), as amended by the 2023 finance law".
+- If `version_status` is `unverified`, the amending acts could not be checked: say that the version in force could not be established, and do not present the text as in force.
+- For a past date, read with `as_of`; for how a text changed, use `lex_get_article_history`. Never present a past, upcoming or dated wording as the text in force; say which one it is (act and date). A date in the future, or before the published edition of the base text, is refused.
+- The base text is the published edition held by Lex Duana, not necessarily the law as first enacted: when `base_edition_reserve` is set, say that it may already include later changes.
 - If the catalog lists several versions of the same code, state which one you used and why (most recent, or the one the user named).
 - If you did not fetch the catalog and cannot tell the version, cite the document by its identifier and say that the version was not checked, or spend one call on `lex_get_catalog` when the date matters to the user.
 
